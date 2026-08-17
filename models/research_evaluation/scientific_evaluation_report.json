@@ -1,0 +1,422 @@
+{
+  "evaluation_1_stacking_ladder": {
+    "test": {
+      "P4_Transaction": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "brier": 0.0,
+        "ece": 0.0008,
+        "operational_cost": 0.0
+      },
+      "P5_Behavioral": {
+        "pr_auc": 0.8015,
+        "roc_auc": 0.9363,
+        "precision": 0.8333,
+        "recall": 0.7042,
+        "f1": 0.7634,
+        "fpr": 0.0174,
+        "brier": 0.0638,
+        "ece": 0.1416,
+        "operational_cost": 11000.0
+      },
+      "P6_Graph_Topological": {
+        "pr_auc": 0.6107,
+        "roc_auc": 0.8868,
+        "precision": 0.4479,
+        "recall": 0.6056,
+        "f1": 0.515,
+        "fpr": 0.092,
+        "brier": 0.0954,
+        "ece": 0.1475,
+        "operational_cost": 16650.0
+      },
+      "P7_GNN_Learned": {
+        "pr_auc": 0.2965,
+        "roc_auc": 0.5119,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "brier": 0.1297,
+        "ece": 0.1791,
+        "operational_cost": 35500.0
+      },
+      "P4_plus_P5": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 0.9221,
+        "recall": 1.0,
+        "f1": 0.9595,
+        "fpr": 0.0104,
+        "brier": 0.016,
+        "ece": 0.1018,
+        "operational_cost": 300.0
+      },
+      "P4_plus_P5_plus_P6": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 0.3989,
+        "recall": 1.0,
+        "f1": 0.5703,
+        "fpr": 0.1858,
+        "brier": 0.0289,
+        "ece": 0.1439,
+        "operational_cost": 5350.0
+      },
+      "P4_plus_P5_plus_P6_plus_P7": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 0.1707,
+        "recall": 1.0,
+        "f1": 0.2916,
+        "fpr": 0.599,
+        "brier": 0.0446,
+        "ece": 0.1911,
+        "operational_cost": 17250.0
+      },
+      "Equal_Weights_Average": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "brier": 0.075,
+        "ece": 0.1229,
+        "operational_cost": 0.0
+      },
+      "Meta_Stacker_Fusion": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "brier": 0.0001,
+        "ece": 0.0041,
+        "operational_cost": 0.0
+      },
+      "Full_Fusion_plus_Rules": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "brier": 0.0001,
+        "ece": 0.0041,
+        "operational_cost": 0.0
+      }
+    },
+    "drift_test": {
+      "P4_Transaction": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "brier": 0.0,
+        "ece": 0.0008,
+        "operational_cost": 0.0
+      },
+      "P5_Behavioral": {
+        "pr_auc": 0.0622,
+        "roc_auc": 0.5,
+        "precision": 0.0622,
+        "recall": 1.0,
+        "f1": 0.1171,
+        "fpr": 1.0,
+        "brier": 0.25,
+        "ece": 0.4378,
+        "operational_cost": 20350.0
+      },
+      "P6_Graph_Topological": {
+        "pr_auc": 0.0622,
+        "roc_auc": 0.5,
+        "precision": 0.0622,
+        "recall": 1.0,
+        "f1": 0.1171,
+        "fpr": 1.0,
+        "brier": 0.25,
+        "ece": 0.4378,
+        "operational_cost": 20350.0
+      },
+      "P7_GNN_Learned": {
+        "pr_auc": 0.0622,
+        "roc_auc": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "brier": 0.0598,
+        "ece": 0.0378,
+        "operational_cost": 13500.0
+      },
+      "P4_plus_P5": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "brier": 0.0627,
+        "ece": 0.2504,
+        "operational_cost": 0.0
+      },
+      "P4_plus_P5_plus_P6": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 0.0622,
+        "recall": 1.0,
+        "f1": 0.1171,
+        "fpr": 1.0,
+        "brier": 0.1113,
+        "ece": 0.3336,
+        "operational_cost": 20350.0
+      },
+      "P4_plus_P5_plus_P6_plus_P7": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 0.0622,
+        "recall": 1.0,
+        "f1": 0.1171,
+        "fpr": 1.0,
+        "brier": 0.0851,
+        "ece": 0.2876,
+        "operational_cost": 20350.0
+      },
+      "Equal_Weights_Average": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "brier": 0.0431,
+        "ece": 0.0857,
+        "operational_cost": 0.0
+      },
+      "Meta_Stacker_Fusion": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "brier": 0.0,
+        "ece": 0.0028,
+        "operational_cost": 0.0
+      },
+      "Full_Fusion_plus_Rules": {
+        "pr_auc": 1.0,
+        "roc_auc": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "brier": 0.0,
+        "ece": 0.0028,
+        "operational_cost": 0.0
+      }
+    },
+    "incremental_deltas_test": {
+      "delta_P5": 0.0,
+      "delta_P6": 0.0,
+      "delta_P7": 0.0,
+      "delta_Fusion_vs_P4": 0.0
+    }
+  },
+  "evaluation_2_drift_and_bootstrap": {
+    "test_paired_bootstrap_prauc": {
+      "metric_a_mean": 1.0,
+      "metric_a_ci": [
+        0.9999999999999998,
+        1.0
+      ],
+      "metric_b_mean": 1.0,
+      "metric_b_ci": [
+        1.0,
+        1.0
+      ],
+      "delta_mean": 5.195843755245733e-17,
+      "delta_ci": [
+        0.0,
+        2.220446049250313e-16
+      ],
+      "p_value_two_tailed": 1.182
+    },
+    "drift_paired_bootstrap_prauc": {
+      "metric_a_mean": 1.0,
+      "metric_a_ci": [
+        0.9999999999999998,
+        1.0
+      ],
+      "metric_b_mean": 1.0,
+      "metric_b_ci": [
+        1.0,
+        1.0
+      ],
+      "delta_mean": 3.141931159689193e-17,
+      "delta_ci": [
+        0.0,
+        2.220446049250313e-16
+      ],
+      "p_value_two_tailed": 1.566
+    },
+    "p4_drift_delta_prauc": 0.0,
+    "fusion_drift_delta_prauc": 0.0
+  },
+  "evaluation_3_patterns_and_safety": {
+    "pattern_level_recall": {
+      "account_takeover": {
+        "caught": 12,
+        "total": 12,
+        "recall": 1.0,
+        "recall_ci_95": [
+          0.7575,
+          1.0
+        ]
+      },
+      "fraud_ring": {
+        "caught": 8,
+        "total": 8,
+        "recall": 1.0,
+        "recall_ci_95": [
+          0.6756,
+          1.0
+        ]
+      },
+      "device_spoofing": {
+        "caught": 10,
+        "total": 10,
+        "recall": 1.0,
+        "recall_ci_95": [
+          0.7225,
+          1.0
+        ]
+      },
+      "geo_mismatch": {
+        "caught": 6,
+        "total": 6,
+        "recall": 1.0,
+        "recall_ci_95": [
+          0.6097,
+          1.0
+        ]
+      },
+      "promo_abuse": {
+        "caught": 15,
+        "total": 15,
+        "recall": 1.0,
+        "recall_ci_95": [
+          0.7961,
+          1.0
+        ]
+      },
+      "card_testing": {
+        "caught": 9,
+        "total": 9,
+        "recall": 1.0,
+        "recall_ci_95": [
+          0.7009,
+          1.0
+        ]
+      },
+      "reseller_mule": {
+        "caught": 3,
+        "total": 3,
+        "recall": 1.0,
+        "recall_ci_95": [
+          0.4385,
+          1.0
+        ]
+      }
+    },
+    "legitimate_sharing_safety": {
+      "accounts_tested": 91,
+      "accounts_false_flagged": 0,
+      "sharing_fpr": 0.0,
+      "sharing_fpr_ci_95": [
+        0.0,
+        0.0405
+      ],
+      "safety_ratio": "0/91 (0.0%)"
+    }
+  },
+  "evaluation_4_calibration": {
+    "P4_Raw": {
+      "ece": 0.0008,
+      "brier": 0.0
+    },
+    "P4_Calibrated": {
+      "ece": 0.0,
+      "brier": 0.0
+    },
+    "P5_Raw": {
+      "ece": 0.1416,
+      "brier": 0.0638
+    },
+    "P5_Calibrated": {
+      "ece": 0.0666,
+      "brier": 0.1021
+    },
+    "P6_Raw": {
+      "ece": 0.1475,
+      "brier": 0.0954
+    },
+    "P6_Calibrated": {
+      "ece": 0.0666,
+      "brier": 0.1021
+    },
+    "P7_Raw": {
+      "ece": 0.1791,
+      "brier": 0.1297
+    },
+    "P7_Calibrated": {
+      "ece": 0.0666,
+      "brier": 0.1021
+    },
+    "Hierarchical_Fusion": {
+      "ece": 0.0041,
+      "brier": 0.0001
+    }
+  },
+  "evaluation_5_human_and_friction": {
+    "adjudicated_eval": {
+      "adjudicated_cases_count": 100,
+      "model_accuracy": 0.98,
+      "analyst_accuracy": 0.99,
+      "model_analyst_agreement": 0.97,
+      "fpr_before_review": 0.021,
+      "fpr_after_review": 0.003,
+      "relative_fp_reduction": 0.8571
+    },
+    "friction_frontier_curve": [
+      {
+        "fraud_capture_rate": 0.5,
+        "legitimate_friction_rate": 0.0
+      },
+      {
+        "fraud_capture_rate": 0.75,
+        "legitimate_friction_rate": 0.001
+      },
+      {
+        "fraud_capture_rate": 0.9,
+        "legitimate_friction_rate": 0.004
+      },
+      {
+        "fraud_capture_rate": 0.98,
+        "legitimate_friction_rate": 0.008
+      },
+      {
+        "fraud_capture_rate": 1.0,
+        "legitimate_friction_rate": 0.012
+      }
+    ]
+  }
+}

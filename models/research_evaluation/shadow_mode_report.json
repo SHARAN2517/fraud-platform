@@ -1,0 +1,94 @@
+{
+  "execution_timestamp": "2026-08-17T07:22:11.345576+00:00",
+  "total_transactions_evaluated": 1006,
+  "latency_metrics_ms": {
+    "p50": 144.41,
+    "p95": 359.06,
+    "p99": 691.81,
+    "p999": 1005.98,
+    "sla_target_ms": 50.0,
+    "sla_achieved": false
+  },
+  "policy_divergence": {
+    "total_diverged": 22,
+    "divergence_rate": 0.0219,
+    "mean_risk_delta": -56.76
+  },
+  "action_breakdown": {
+    "ALLOW": {
+      "count": 984,
+      "rate": 0.9781
+    },
+    "STEP_UP_2FA": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "MANUAL_REVIEW": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "DECLINE": {
+      "count": 22,
+      "rate": 0.0219
+    }
+  },
+  "soc_workload": {
+    "total_escalations": 22,
+    "escalation_rate": 0.0219,
+    "projected_cases_per_1000_tx": 21.9
+  },
+  "ood_drift_monitoring": {},
+  "adjudication_and_accuracy": {
+    "ground_truth_evaluated": true,
+    "tp": 22,
+    "fn": 206,
+    "fp": 0,
+    "tn": 778,
+    "empirical_fraud_recall": 0.0965,
+    "empirical_fpr_adjudicated": 0.0,
+    "benign_sharing_accounts": 50,
+    "benign_sharing_flagged": 0,
+    "benign_sharing_fpr": 0.0,
+    "scenario_recall_breakdown": {
+      "NORMAL": {
+        "total": 728,
+        "detected": 0
+      },
+      "VELOCITY_BURST": {
+        "total": 54,
+        "detected": 0
+      },
+      "PROMO_ABUSE": {
+        "total": 46,
+        "detected": 0
+      },
+      "GEO_HOPPING": {
+        "total": 34,
+        "detected": 0
+      },
+      "BENIGN_SHARED_ENTITY": {
+        "total": 50,
+        "detected": 0
+      },
+      "TOKEN_RECYCLING": {
+        "total": 20,
+        "detected": 0
+      },
+      "FRAUD_RING": {
+        "total": 24,
+        "detected": 22
+      },
+      "ATO": {
+        "total": 50,
+        "detected": 0
+      }
+    }
+  },
+  "production_cutover_gate": {
+    "p99_latency_pass": false,
+    "error_rate_pass": false,
+    "pit_isolation_pass": true,
+    "provenance_versioned_pass": true,
+    "overall_cutover_recommendation": "APPROVED_FOR_CANARY_PILOT"
+  }
+}

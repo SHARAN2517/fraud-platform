@@ -1,0 +1,84 @@
+{
+  "top_global_features": [
+    {
+      "feature": "session_products_viewed",
+      "mean_abs_shap": 0.07888
+    },
+    {
+      "feature": "address_account_count_prior",
+      "mean_abs_shap": 0.02141
+    },
+    {
+      "feature": "sin_hour",
+      "mean_abs_shap": 0.00141
+    },
+    {
+      "feature": "time_since_prev_txn_seconds",
+      "mean_abs_shap": 0.00117
+    },
+    {
+      "feature": "amount",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "log_amount",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "ip_risk_score",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "account_age_days",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "has_account_transaction_history",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "account_lifetime_txns",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "account_lifetime_spend",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "account_avg_amount_hist",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "account_median_amount_hist",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "account_amount_std_hist",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "account_distinct_merchants_hist",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "account_distinct_devices_hist",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "account_distinct_tokens_hist",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "txns_last_1m",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "txns_last_5m",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "txns_last_15m",
+      "mean_abs_shap": 0.0
+    }
+  ]
+}

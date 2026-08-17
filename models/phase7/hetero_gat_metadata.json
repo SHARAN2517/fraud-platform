@@ -1,0 +1,6 @@
+{
+  "model_type": "gat",
+  "embedding_dim": 64,
+  "num_layers": 2,
+  "num_context_features": 0
+}

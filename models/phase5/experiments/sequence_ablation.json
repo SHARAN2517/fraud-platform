@@ -1,0 +1,38 @@
+[
+  {
+    "sequence_length": 5,
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "precision": 0.9726,
+    "recall": 1.0,
+    "f1": 0.9861,
+    "operating_threshold": 0.02
+  },
+  {
+    "sequence_length": 10,
+    "pr_auc": 0.9319,
+    "roc_auc": 0.9919,
+    "precision": 0.8286,
+    "recall": 0.8169,
+    "f1": 0.8227,
+    "operating_threshold": 0.12
+  },
+  {
+    "sequence_length": 25,
+    "pr_auc": 0.8038,
+    "roc_auc": 0.9491,
+    "precision": 0.7917,
+    "recall": 0.5352,
+    "f1": 0.6387,
+    "operating_threshold": 0.73
+  },
+  {
+    "sequence_length": 50,
+    "pr_auc": 0.2559,
+    "roc_auc": 0.5136,
+    "precision": 0.1023,
+    "recall": 0.8732,
+    "f1": 0.1832,
+    "operating_threshold": 0.29
+  }
+]

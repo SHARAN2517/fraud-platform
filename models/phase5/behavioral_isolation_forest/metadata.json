@@ -1,0 +1,20 @@
+{
+  "model_name": "behavioral_isolation_forest",
+  "version": "1.0",
+  "feature_count": 8,
+  "feature_names": [
+    "amount_deviation_zscore",
+    "amount_to_median_ratio",
+    "active_hour_log_prob_deviation",
+    "session_duration_deviation_zscore",
+    "browsing_depth_ratio_to_hist",
+    "inter_txn_hours_deviation",
+    "device_is_novel",
+    "composite_behavioral_deviation_score"
+  ],
+  "config": {
+    "n_estimators": 150,
+    "contamination": "auto",
+    "random_state": 42
+  }
+}

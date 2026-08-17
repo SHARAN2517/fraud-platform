@@ -1,0 +1,94 @@
+{
+  "logistic_regression": {
+    "model_name": "logistic_regression",
+    "test_pr_auc": 1.0,
+    "drift_pr_auc": 1.0,
+    "pr_auc_delta": 0.0,
+    "test_recall": 1.0,
+    "drift_recall": 1.0,
+    "recall_delta": 0.0,
+    "test_f1": 0.9726,
+    "drift_f1": 0.9474,
+    "f1_delta": -0.0252,
+    "pattern_drift_deltas": {
+      "friendly_fraud": -1.0,
+      "geo_mismatch": 0.0,
+      "reseller_mule": -1.0,
+      "account_takeover": 0.0,
+      "synthetic_identity": -1.0,
+      "velocity_burst": 0.0,
+      "device_spoofing": -1.0,
+      "stolen_card": 1.0,
+      "promo_abuse": 0.0
+    }
+  },
+  "xgboost": {
+    "model_name": "xgboost",
+    "test_pr_auc": 1.0,
+    "drift_pr_auc": 1.0,
+    "pr_auc_delta": 0.0,
+    "test_recall": 1.0,
+    "drift_recall": 1.0,
+    "recall_delta": 0.0,
+    "test_f1": 0.9861,
+    "drift_f1": 1.0,
+    "f1_delta": 0.0139,
+    "pattern_drift_deltas": {
+      "friendly_fraud": -1.0,
+      "geo_mismatch": 0.0,
+      "reseller_mule": -1.0,
+      "account_takeover": 0.0,
+      "synthetic_identity": -1.0,
+      "velocity_burst": 0.0,
+      "device_spoofing": -1.0,
+      "stolen_card": 1.0,
+      "promo_abuse": 0.0
+    }
+  },
+  "lightgbm": {
+    "model_name": "lightgbm",
+    "test_pr_auc": 1.0,
+    "drift_pr_auc": 1.0,
+    "pr_auc_delta": 0.0,
+    "test_recall": 1.0,
+    "drift_recall": 1.0,
+    "recall_delta": 0.0,
+    "test_f1": 1.0,
+    "drift_f1": 1.0,
+    "f1_delta": 0.0,
+    "pattern_drift_deltas": {
+      "friendly_fraud": -1.0,
+      "geo_mismatch": 0.0,
+      "reseller_mule": -1.0,
+      "account_takeover": 0.0,
+      "synthetic_identity": -1.0,
+      "velocity_burst": 0.0,
+      "device_spoofing": -1.0,
+      "stolen_card": 1.0,
+      "promo_abuse": 0.0
+    }
+  },
+  "isolation_forest": {
+    "model_name": "isolation_forest",
+    "test_pr_auc": 0.8942,
+    "drift_pr_auc": 0.8732,
+    "pr_auc_delta": -0.021,
+    "test_recall": 0.8028,
+    "drift_recall": 0.9259,
+    "recall_delta": 0.1231,
+    "test_f1": 0.8028,
+    "drift_f1": 0.6757,
+    "f1_delta": -0.1271,
+    "pattern_drift_deltas": {
+      "friendly_fraud": 0.0,
+      "geo_mismatch": -0.25,
+      "reseller_mule": -0.3333,
+      "account_takeover": 0.0,
+      "synthetic_identity": -1.0,
+      "velocity_burst": 0.0435,
+      "device_spoofing": -1.0,
+      "stolen_card": 1.0,
+      "promo_abuse": 0.2
+    }
+  }
+}

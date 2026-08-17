@@ -1,0 +1,21 @@
+{
+  "method": "isotonic",
+  "modalities": [
+    "p4_xgb",
+    "p5_behav_if",
+    "p5_lstm_ae",
+    "p6_graph_if",
+    "p6_composite",
+    "p7_graphsage",
+    "p7_gat"
+  ],
+  "brier_scores_val": {
+    "p4_xgb": 0.0,
+    "p5_behav_if": 0.06774,
+    "p5_lstm_ae": 0.06774,
+    "p6_graph_if": 0.06774,
+    "p6_composite": 0.06774,
+    "p7_graphsage": 0.06774,
+    "p7_gat": 0.06774
+  }
+}

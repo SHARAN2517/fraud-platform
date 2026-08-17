@@ -1,0 +1,95 @@
+{
+  "models": [
+    {
+      "model": "Phase 4 XGBoost (Transaction)",
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "precision": 0.9726,
+      "recall": 1.0,
+      "f1": 0.9861,
+      "threshold": 0.48
+    },
+    {
+      "model": "Phase 5 Behavioral IF",
+      "pr_auc": 0.8015,
+      "roc_auc": 0.9363,
+      "precision": 0.9057,
+      "recall": 0.6761,
+      "f1": 0.7742,
+      "threshold": 0.62
+    },
+    {
+      "model": "Phase 6 Composite Graph Anomaly",
+      "pr_auc": 0.3543,
+      "roc_auc": 0.6112,
+      "precision": 0.8947,
+      "recall": 0.2394,
+      "f1": 0.3778,
+      "threshold": 0.33
+    },
+    {
+      "model": "Phase 6 Graph Isolation Forest",
+      "pr_auc": 0.6107,
+      "roc_auc": 0.8868,
+      "precision": 0.7857,
+      "recall": 0.3099,
+      "f1": 0.4444,
+      "threshold": 0.72
+    }
+  ],
+  "relational_fraud_patterns": [
+    {
+      "pattern_name": "reseller_mule",
+      "sample_count": 3,
+      "phase4_xgb_recall": 1.0,
+      "phase5_behavioral_recall": 0.0,
+      "phase6_graph_if_recall": 1.0,
+      "phase6_composite_graph_recall": 0.6667
+    },
+    {
+      "pattern_name": "promo_abuse",
+      "sample_count": 15,
+      "phase4_xgb_recall": 1.0,
+      "phase5_behavioral_recall": 0.0667,
+      "phase6_graph_if_recall": 1.0,
+      "phase6_composite_graph_recall": 1.0
+    },
+    {
+      "pattern_name": "account_takeover",
+      "sample_count": 12,
+      "phase4_xgb_recall": 1.0,
+      "phase5_behavioral_recall": 0.8333,
+      "phase6_graph_if_recall": 0.0833,
+      "phase6_composite_graph_recall": 0.0
+    },
+    {
+      "pattern_name": "synthetic_identity",
+      "sample_count": 5,
+      "phase4_xgb_recall": 1.0,
+      "phase5_behavioral_recall": 1.0,
+      "phase6_graph_if_recall": 0.0,
+      "phase6_composite_graph_recall": 0.0
+    }
+  ],
+  "legitimate_sharing_fpr": {
+    "total_shared_legitimate": 91,
+    "flagged_by_phase4_xgb": 0,
+    "fpr_phase4_xgb": 0.0,
+    "flagged_by_phase5_behavioral": 0,
+    "fpr_phase5_behavioral": 0.0,
+    "flagged_by_phase6_graph": 6,
+    "fpr_phase6_graph": 0.0659
+  },
+  "drift_comparison": {
+    "graph_isolation_forest": {
+      "test_pr_auc": 0.6107,
+      "drift_pr_auc": 0.3603,
+      "delta_pr_auc": -0.2504
+    },
+    "composite_graph_anomaly": {
+      "test_pr_auc": 0.3543,
+      "drift_pr_auc": 0.1797,
+      "delta_pr_auc": -0.1746
+    }
+  }
+}

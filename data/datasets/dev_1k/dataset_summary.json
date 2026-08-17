@@ -1,0 +1,66 @@
+{
+  "dataset_name": "dev_1k",
+  "seed": 42,
+  "simulation_days": 90,
+  "timestamp_range": {
+    "start": "2025-01-01T07:36:08.965439+00:00",
+    "end": "2025-03-31T22:40:52.484321+00:00"
+  },
+  "entity_counts": {
+    "customers": 1048,
+    "accounts": 1048,
+    "devices": 2079,
+    "networks": 100,
+    "payment_tokens": 2571,
+    "addresses": 1493,
+    "merchants": 50,
+    "sellers": 145,
+    "products": 659
+  },
+  "behavioral_counts": {
+    "sessions": 7094,
+    "events": 59445,
+    "transactions": 4174
+  },
+  "graph_counts": {
+    "nodes": 12708,
+    "relationships": 32372
+  },
+  "fraud_distribution": {
+    "total_fraud_transactions": 250,
+    "actual_fraud_rate": 0.0599,
+    "target_fraud_rate": 0.05,
+    "by_scenario": {
+      "stolen_card": 24,
+      "account_takeover": 24,
+      "synthetic_identity": 25,
+      "fraud_ring": 20,
+      "velocity_burst": 33,
+      "promo_abuse": 34,
+      "friendly_fraud": 25,
+      "device_spoofing": 24,
+      "geo_mismatch": 24,
+      "reseller_mule": 17
+    }
+  },
+  "chronological_splits": {
+    "train": 2455,
+    "validation": 638,
+    "test": 647,
+    "drift_test": 434
+  },
+  "validation": {
+    "is_valid": true,
+    "total_checks": 6,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "metrics": {
+      "total_transactions": 4174,
+      "fraud_transactions": 250,
+      "fraud_rate": 0.0599,
+      "target_fraud_rate": 0.05
+    }
+  }
+}

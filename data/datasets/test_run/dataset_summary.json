@@ -1,0 +1,76 @@
+{
+  "dataset_name": "test_run",
+  "seed": 42,
+  "simulation_days": 30,
+  "timestamp_range": {
+    "start": "2025-01-01T07:30:18.763684+00:00",
+    "end": "2025-01-30T22:19:53.240505+00:00"
+  },
+  "entity_counts": {
+    "customers": 109,
+    "accounts": 109,
+    "devices": 207,
+    "networks": 100,
+    "payment_tokens": 245,
+    "addresses": 154,
+    "merchants": 50,
+    "sellers": 158,
+    "products": 605
+  },
+  "behavioral_counts": {
+    "sessions": 1222,
+    "events": 8181,
+    "transactions": 276
+  },
+  "graph_counts": {
+    "nodes": 1408,
+    "relationships": 2521
+  },
+  "fraud_distribution": {
+    "total_fraud_transactions": 49,
+    "actual_fraud_rate": 0.1775,
+    "target_fraud_rate": 0.05,
+    "by_scenario": {
+      "stolen_card": 3,
+      "account_takeover": 4,
+      "synthetic_identity": 5,
+      "fraud_ring": 6,
+      "velocity_burst": 14,
+      "promo_abuse": 5,
+      "friendly_fraud": 2,
+      "device_spoofing": 4,
+      "geo_mismatch": 2,
+      "reseller_mule": 4
+    }
+  },
+  "chronological_splits": {
+    "train": 159,
+    "validation": 51,
+    "test": 38,
+    "drift_test": 28
+  },
+  "validation": {
+    "is_valid": true,
+    "total_checks": 6,
+    "error_count": 0,
+    "warning_count": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "category": "STATISTICAL",
+        "severity": "WARNING",
+        "message": "Actual fraud rate (0.178) diverges from target (0.050)",
+        "context": {
+          "actual": 0.17753623188405798,
+          "target": 0.05
+        }
+      }
+    ],
+    "metrics": {
+      "total_transactions": 276,
+      "fraud_transactions": 49,
+      "fraud_rate": 0.1775,
+      "target_fraud_rate": 0.05
+    }
+  }
+}

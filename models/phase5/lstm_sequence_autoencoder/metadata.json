@@ -1,0 +1,15 @@
+{
+  "model_name": "lstm_sequence_autoencoder",
+  "version": "1.0",
+  "vocab_size": 15,
+  "num_features": 6,
+  "config": {
+    "embedding_dim": 16,
+    "hidden_dim": 32,
+    "latent_dim": 16,
+    "num_layers": 1,
+    "epochs": 25,
+    "batch_size": 64,
+    "learning_rate": 0.003
+  }
+}

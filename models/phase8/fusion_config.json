@@ -1,0 +1,13 @@
+{
+  "scale_factor": 1000.0,
+  "thresholds": {
+    "allow_max_score": 300.0,
+    "step_up_max_score": 600.0,
+    "review_max_score": 800.0
+  },
+  "stacker": {
+    "n_estimators": 80,
+    "max_depth": 3,
+    "learning_rate": 0.05
+  }
+}

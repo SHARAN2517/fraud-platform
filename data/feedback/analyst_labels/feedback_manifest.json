@@ -1,0 +1,7 @@
+{
+  "feedback_schema_version": "v1.0",
+  "total_labels": 7,
+  "confirmed_fraud_labels": 7,
+  "false_positive_labels": 0,
+  "last_updated": "2026-08-17T07:13:36.621481+00:00"
+}

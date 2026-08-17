@@ -1,0 +1,1392 @@
+{
+  "total_features": 86,
+  "features": {
+    "amount": {
+      "name": "amount",
+      "description": "Raw transaction monetary amount",
+      "dtype": "float",
+      "family": "transaction_context",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "amount",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "log_amount": {
+      "name": "log_amount",
+      "description": "Log-transformed transaction amount log(1 + amount)",
+      "dtype": "float",
+      "family": "transaction_context",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "log(1 + amount)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "currency": {
+      "name": "currency",
+      "description": "Transaction currency ISO-3 code",
+      "dtype": "str",
+      "family": "transaction_context",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.currency"
+      ],
+      "formula": "currency",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "merchant_category": {
+      "name": "merchant_category",
+      "description": "Category of merchant processing the transaction",
+      "dtype": "str",
+      "family": "transaction_context",
+      "entity_level": "merchant",
+      "window": "current",
+      "source": "merchants",
+      "source_columns": [
+        "merchants.category"
+      ],
+      "formula": "merchants.category",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "merchant_risk_tier": {
+      "name": "merchant_risk_tier",
+      "description": "Risk tier assigned to merchant (low/standard/elevated/high)",
+      "dtype": "str",
+      "family": "transaction_context",
+      "entity_level": "merchant",
+      "window": "current",
+      "source": "merchants",
+      "source_columns": [
+        "merchants.risk_tier"
+      ],
+      "formula": "merchants.risk_tier",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "billing_country": {
+      "name": "billing_country",
+      "description": "ISO country code of payment instrument billing address",
+      "dtype": "str",
+      "family": "transaction_context",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.billing_country"
+      ],
+      "formula": "billing_country",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "shipping_country": {
+      "name": "shipping_country",
+      "description": "ISO country code of destination shipping address",
+      "dtype": "str",
+      "family": "transaction_context",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.shipping_country"
+      ],
+      "formula": "shipping_country",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "ip_risk_score": {
+      "name": "ip_risk_score",
+      "description": "Reputation risk score of originating connection [0.0, 1.0]",
+      "dtype": "float",
+      "family": "transaction_context",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.ip_risk_score"
+      ],
+      "formula": "ip_risk_score",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "network_type": {
+      "name": "network_type",
+      "description": "Classification of network connection (residential/mobile/vpn/datacenter/unknown)",
+      "dtype": "str",
+      "family": "transaction_context",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.network_type"
+      ],
+      "formula": "network_type",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "account_age_days": {
+      "name": "account_age_days",
+      "description": "Age of account in days at transaction time",
+      "dtype": "float",
+      "family": "account_history",
+      "entity_level": "account",
+      "window": "current",
+      "source": "accounts",
+      "source_columns": [
+        "accounts.created_at",
+        "transactions.timestamp"
+      ],
+      "formula": "(timestamp - accounts.created_at).days",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "has_account_transaction_history": {
+      "name": "has_account_transaction_history",
+      "description": "Whether account has at least 1 prior transaction",
+      "dtype": "bool",
+      "family": "account_history",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.account_id"
+      ],
+      "formula": "count(prior_txns) > 0",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "account_lifetime_txns": {
+      "name": "account_lifetime_txns",
+      "description": "Total number of prior transactions by this account",
+      "dtype": "int",
+      "family": "account_history",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.account_id"
+      ],
+      "formula": "count(transactions where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "account_lifetime_spend": {
+      "name": "account_lifetime_spend",
+      "description": "Total cumulative spend across all prior transactions",
+      "dtype": "float",
+      "family": "account_history",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "sum(amount where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "account_avg_amount_hist": {
+      "name": "account_avg_amount_hist",
+      "description": "Historical average transaction amount for this account",
+      "dtype": "float",
+      "family": "account_history",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "mean(amount where timestamp < T)",
+      "nullable": true,
+      "imputation_policy": "null",
+      "version": "1.0"
+    },
+    "account_median_amount_hist": {
+      "name": "account_median_amount_hist",
+      "description": "Historical median transaction amount for this account",
+      "dtype": "float",
+      "family": "account_history",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "median(amount where timestamp < T)",
+      "nullable": true,
+      "imputation_policy": "null",
+      "version": "1.0"
+    },
+    "account_amount_std_hist": {
+      "name": "account_amount_std_hist",
+      "description": "Historical standard deviation of transaction amount",
+      "dtype": "float",
+      "family": "account_history",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "std(amount where timestamp < T)",
+      "nullable": true,
+      "imputation_policy": "null",
+      "version": "1.0"
+    },
+    "account_distinct_merchants_hist": {
+      "name": "account_distinct_merchants_hist",
+      "description": "Total distinct merchants previously used by this account",
+      "dtype": "int",
+      "family": "account_history",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.merchant_id"
+      ],
+      "formula": "count(distinct merchant_id where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "account_distinct_devices_hist": {
+      "name": "account_distinct_devices_hist",
+      "description": "Total distinct devices previously used by this account",
+      "dtype": "int",
+      "family": "account_history",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.device_id"
+      ],
+      "formula": "count(distinct device_id where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "account_distinct_tokens_hist": {
+      "name": "account_distinct_tokens_hist",
+      "description": "Total distinct payment tokens previously used by this account",
+      "dtype": "int",
+      "family": "account_history",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.payment_token_id"
+      ],
+      "formula": "count(distinct payment_token_id where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "txns_last_1m": {
+      "name": "txns_last_1m",
+      "description": "Number of prior transactions by this account in the last 1m",
+      "dtype": "int",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "1m",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "count(transactions in [T-1m, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "txns_last_5m": {
+      "name": "txns_last_5m",
+      "description": "Number of prior transactions by this account in the last 5m",
+      "dtype": "int",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "5m",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "count(transactions in [T-5m, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "txns_last_15m": {
+      "name": "txns_last_15m",
+      "description": "Number of prior transactions by this account in the last 15m",
+      "dtype": "int",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "15m",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "count(transactions in [T-15m, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "txns_last_1h": {
+      "name": "txns_last_1h",
+      "description": "Number of prior transactions by this account in the last 1h",
+      "dtype": "int",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "1h",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "count(transactions in [T-1h, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "txns_last_6h": {
+      "name": "txns_last_6h",
+      "description": "Number of prior transactions by this account in the last 6h",
+      "dtype": "int",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "6h",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "count(transactions in [T-6h, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "txns_last_24h": {
+      "name": "txns_last_24h",
+      "description": "Number of prior transactions by this account in the last 24h",
+      "dtype": "int",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "24h",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "count(transactions in [T-24h, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "txns_last_7d": {
+      "name": "txns_last_7d",
+      "description": "Number of prior transactions by this account in the last 7d",
+      "dtype": "int",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "7d",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "count(transactions in [T-7d, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "spend_last_1h": {
+      "name": "spend_last_1h",
+      "description": "Total monetary spend by this account in the last 1 hour",
+      "dtype": "float",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "1h",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "sum(amount in [T-1h, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "spend_last_24h": {
+      "name": "spend_last_24h",
+      "description": "Total monetary spend by this account in the last 24 hours",
+      "dtype": "float",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "24h",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "sum(amount in [T-24h, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "distinct_merchants_last_24h": {
+      "name": "distinct_merchants_last_24h",
+      "description": "Distinct merchants visited by account in last 24h",
+      "dtype": "int",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "24h",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.merchant_id"
+      ],
+      "formula": "count(distinct merchant_id in [T-24h, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "distinct_devices_last_24h": {
+      "name": "distinct_devices_last_24h",
+      "description": "Distinct devices used by account in last 24h",
+      "dtype": "int",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "24h",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.device_id"
+      ],
+      "formula": "count(distinct device_id in [T-24h, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "distinct_tokens_last_24h": {
+      "name": "distinct_tokens_last_24h",
+      "description": "Distinct payment tokens used by account in last 24h",
+      "dtype": "int",
+      "family": "velocity",
+      "entity_level": "account",
+      "window": "24h",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.payment_token_id"
+      ],
+      "formula": "count(distinct payment_token_id in [T-24h, T))",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "session_event_count_to_now": {
+      "name": "session_event_count_to_now",
+      "description": "Number of session browsing events observed prior to or at transaction",
+      "dtype": "int",
+      "family": "session_dynamics",
+      "entity_level": "session",
+      "window": "current_session",
+      "source": "events",
+      "source_columns": [
+        "events.timestamp",
+        "events.session_id"
+      ],
+      "formula": "count(events in session where timestamp <= T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "session_duration_seconds_to_now": {
+      "name": "session_duration_seconds_to_now",
+      "description": "Elapsed seconds from session start to transaction time",
+      "dtype": "float",
+      "family": "session_dynamics",
+      "entity_level": "session",
+      "window": "current_session",
+      "source": "sessions",
+      "source_columns": [
+        "sessions.started_at",
+        "transactions.timestamp"
+      ],
+      "formula": "(T - session.started_at).seconds",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "session_products_viewed": {
+      "name": "session_products_viewed",
+      "description": "Number of product_view events in current session up to T",
+      "dtype": "int",
+      "family": "session_dynamics",
+      "entity_level": "session",
+      "window": "current_session",
+      "source": "events",
+      "source_columns": [
+        "events.event_type"
+      ],
+      "formula": "count(events == 'product_view' where timestamp <= T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "session_searches": {
+      "name": "session_searches",
+      "description": "Number of search events in current session up to T",
+      "dtype": "int",
+      "family": "session_dynamics",
+      "entity_level": "session",
+      "window": "current_session",
+      "source": "events",
+      "source_columns": [
+        "events.event_type"
+      ],
+      "formula": "count(events == 'search' where timestamp <= T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "session_cart_adds": {
+      "name": "session_cart_adds",
+      "description": "Number of add_to_cart events in current session up to T",
+      "dtype": "int",
+      "family": "session_dynamics",
+      "entity_level": "session",
+      "window": "current_session",
+      "source": "events",
+      "source_columns": [
+        "events.event_type"
+      ],
+      "formula": "count(events == 'add_to_cart' where timestamp <= T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "session_login_velocity": {
+      "name": "session_login_velocity",
+      "description": "Account login attempts recorded in the 24h prior to session start",
+      "dtype": "int",
+      "family": "session_dynamics",
+      "entity_level": "session",
+      "window": "current_session",
+      "source": "sessions",
+      "source_columns": [
+        "sessions.login_velocity"
+      ],
+      "formula": "sessions.login_velocity",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "has_password_change_in_session": {
+      "name": "has_password_change_in_session",
+      "description": "Whether a password_change event occurred in current session before transaction",
+      "dtype": "bool",
+      "family": "session_dynamics",
+      "entity_level": "session",
+      "window": "current_session",
+      "source": "events",
+      "source_columns": [
+        "events.event_type"
+      ],
+      "formula": "exists(event == 'password_change' in session where timestamp <= T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "has_payment_change_in_session": {
+      "name": "has_payment_change_in_session",
+      "description": "Whether a payment_method_change event occurred in current session before transaction",
+      "dtype": "bool",
+      "family": "session_dynamics",
+      "entity_level": "session",
+      "window": "current_session",
+      "source": "events",
+      "source_columns": [
+        "events.event_type"
+      ],
+      "formula": "exists(event == 'payment_method_change' in session where timestamp <= T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "has_sufficient_amount_history": {
+      "name": "has_sufficient_amount_history",
+      "description": "Whether account has >= 3 prior transactions for reliable z-score",
+      "dtype": "bool",
+      "family": "behavioral_deviation",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "count(prior_txns) >= 3",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "amount_to_account_mean_ratio": {
+      "name": "amount_to_account_mean_ratio",
+      "description": "Ratio of current amount to historical average amount",
+      "dtype": "float",
+      "family": "behavioral_deviation",
+      "entity_level": "transaction",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "amount / mean(prior_amount)",
+      "nullable": true,
+      "imputation_policy": "null",
+      "version": "1.0"
+    },
+    "amount_zscore_account": {
+      "name": "amount_zscore_account",
+      "description": "Z-score of current amount against historical transactions",
+      "dtype": "float",
+      "family": "behavioral_deviation",
+      "entity_level": "transaction",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.amount"
+      ],
+      "formula": "(amount - mean(prior_amount)) / std(prior_amount)",
+      "nullable": true,
+      "imputation_policy": "null",
+      "version": "1.0"
+    },
+    "time_since_prev_txn_seconds": {
+      "name": "time_since_prev_txn_seconds",
+      "description": "Elapsed seconds since previous transaction for this account",
+      "dtype": "float",
+      "family": "behavioral_deviation",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "(T - prev_txn.timestamp).seconds",
+      "nullable": true,
+      "imputation_policy": "null",
+      "version": "1.0"
+    },
+    "is_unusual_hour_for_account": {
+      "name": "is_unusual_hour_for_account",
+      "description": "Whether transaction occurs outside customer's typical active hours",
+      "dtype": "bool",
+      "family": "behavioral_deviation",
+      "entity_level": "customer",
+      "window": "current",
+      "source": "customers",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "hour not in customer.active_hours",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_unusual_category_for_account": {
+      "name": "is_unusual_category_for_account",
+      "description": "Whether merchant category is novel for this account",
+      "dtype": "bool",
+      "family": "behavioral_deviation",
+      "entity_level": "account",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "merchants.category"
+      ],
+      "formula": "category not in prior_categories",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "behavioral_anomaly_composite_score": {
+      "name": "behavioral_anomaly_composite_score",
+      "description": "Deterministic composite score (0-100) aggregating normalized behavioral deviations",
+      "dtype": "float",
+      "family": "behavioral_deviation",
+      "entity_level": "transaction",
+      "window": "composite",
+      "source": "composite",
+      "source_columns": [
+        "amount",
+        "network_type",
+        "device_id"
+      ],
+      "formula": "weighted_sum(norm_amount_dev, norm_velocity_dev, new_device, new_token, off_hour, off_cat)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "device_age_days": {
+      "name": "device_age_days",
+      "description": "Days elapsed since device was first observed anywhere in the system",
+      "dtype": "float",
+      "family": "device_intelligence",
+      "entity_level": "device",
+      "window": "current",
+      "source": "devices",
+      "source_columns": [
+        "devices.first_seen_at",
+        "transactions.timestamp"
+      ],
+      "formula": "(T - devices.first_seen_at).days",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_new_device_for_account": {
+      "name": "is_new_device_for_account",
+      "description": "True if device has NEVER been observed with this account prior to T",
+      "dtype": "bool",
+      "family": "device_intelligence",
+      "entity_level": "account_device",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.device_id",
+        "transactions.account_id"
+      ],
+      "formula": "device_id not in account_prior_devices",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "device_account_count_prior": {
+      "name": "device_account_count_prior",
+      "description": "Distinct accounts associated with this device prior to T",
+      "dtype": "int",
+      "family": "device_intelligence",
+      "entity_level": "device",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.account_id",
+        "transactions.device_id"
+      ],
+      "formula": "count(distinct account_id on device where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "device_txn_count_prior": {
+      "name": "device_txn_count_prior",
+      "description": "Total transactions observed on this device across all accounts prior to T",
+      "dtype": "int",
+      "family": "device_intelligence",
+      "entity_level": "device",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.device_id"
+      ],
+      "formula": "count(transactions on device where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_emulator_flag": {
+      "name": "is_emulator_flag",
+      "description": "Whether originating device is flagged as an emulator",
+      "dtype": "bool",
+      "family": "device_intelligence",
+      "entity_level": "device",
+      "window": "current",
+      "source": "devices",
+      "source_columns": [
+        "devices.is_emulator_flag"
+      ],
+      "formula": "devices.is_emulator_flag",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "device_os": {
+      "name": "device_os",
+      "description": "Operating system of the originating device",
+      "dtype": "str",
+      "family": "device_intelligence",
+      "entity_level": "device",
+      "window": "current",
+      "source": "devices",
+      "source_columns": [
+        "devices.os"
+      ],
+      "formula": "devices.os",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_anonymous_network": {
+      "name": "is_anonymous_network",
+      "description": "True if network_type is datacenter or vpn",
+      "dtype": "bool",
+      "family": "network_ip",
+      "entity_level": "network",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.network_type"
+      ],
+      "formula": "network_type in ('datacenter', 'vpn')",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "network_account_count_prior": {
+      "name": "network_account_count_prior",
+      "description": "Distinct accounts observed using this network type prior to T",
+      "dtype": "int",
+      "family": "network_ip",
+      "entity_level": "network",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.network_type"
+      ],
+      "formula": "count(distinct account_id on network_type where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "network_txn_count_prior": {
+      "name": "network_txn_count_prior",
+      "description": "Total transactions on this network type prior to T",
+      "dtype": "int",
+      "family": "network_ip",
+      "entity_level": "network",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.network_type"
+      ],
+      "formula": "count(transactions on network_type where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_new_network_for_account": {
+      "name": "is_new_network_for_account",
+      "description": "True if account has never used this network_type prior to T",
+      "dtype": "bool",
+      "family": "network_ip",
+      "entity_level": "account_network",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.network_type"
+      ],
+      "formula": "network_type not in account_prior_networks",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "payment_token_age_days": {
+      "name": "payment_token_age_days",
+      "description": "Days since payment token creation at transaction time",
+      "dtype": "float",
+      "family": "payment_token",
+      "entity_level": "token",
+      "window": "current",
+      "source": "payment_tokens",
+      "source_columns": [
+        "payment_tokens.created_at",
+        "transactions.timestamp"
+      ],
+      "formula": "(T - payment_tokens.created_at).days",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_new_payment_token_for_account": {
+      "name": "is_new_payment_token_for_account",
+      "description": "True if payment token has NEVER been observed with this account prior to T",
+      "dtype": "bool",
+      "family": "payment_token",
+      "entity_level": "account_token",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.payment_token_id"
+      ],
+      "formula": "token_id not in account_prior_tokens",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "token_account_count_prior": {
+      "name": "token_account_count_prior",
+      "description": "Distinct accounts associated with this token prior to T",
+      "dtype": "int",
+      "family": "payment_token",
+      "entity_level": "token",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.account_id"
+      ],
+      "formula": "count(distinct account_id on token where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "token_txn_count_prior": {
+      "name": "token_txn_count_prior",
+      "description": "Total transactions executed on this token prior to T",
+      "dtype": "int",
+      "family": "payment_token",
+      "entity_level": "token",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.payment_token_id"
+      ],
+      "formula": "count(transactions on token where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "payment_token_type": {
+      "name": "payment_token_type",
+      "description": "Payment instrument type (credit_card/debit_card/digital_wallet/etc.)",
+      "dtype": "str",
+      "family": "payment_token",
+      "entity_level": "token",
+      "window": "current",
+      "source": "payment_tokens",
+      "source_columns": [
+        "payment_tokens.token_type"
+      ],
+      "formula": "payment_tokens.token_type",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_freight_forwarder_flag": {
+      "name": "is_freight_forwarder_flag",
+      "description": "Whether destination shipping address is a known freight forwarder",
+      "dtype": "bool",
+      "family": "address_geography",
+      "entity_level": "address",
+      "window": "current",
+      "source": "addresses",
+      "source_columns": [
+        "addresses.is_freight_forwarder_flag"
+      ],
+      "formula": "addresses.is_freight_forwarder_flag",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_new_address_for_account": {
+      "name": "is_new_address_for_account",
+      "description": "True if shipping address has NEVER been used by this account prior to T",
+      "dtype": "bool",
+      "family": "address_geography",
+      "entity_level": "account_address",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.shipping_address_id"
+      ],
+      "formula": "address_id not in account_prior_addresses",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "address_account_count_prior": {
+      "name": "address_account_count_prior",
+      "description": "Distinct accounts that have shipped to this address prior to T",
+      "dtype": "int",
+      "family": "address_geography",
+      "entity_level": "address",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.account_id"
+      ],
+      "formula": "count(distinct account_id on address where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "billing_shipping_country_match": {
+      "name": "billing_shipping_country_match",
+      "description": "True if billing_country equals shipping_country",
+      "dtype": "bool",
+      "family": "address_geography",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.billing_country",
+        "transactions.shipping_country"
+      ],
+      "formula": "billing_country == shipping_country",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "account_country_shipping_country_match": {
+      "name": "account_country_shipping_country_match",
+      "description": "True if registered customer country matches shipping_country",
+      "dtype": "bool",
+      "family": "address_geography",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "customers",
+      "source_columns": [
+        "customers.country",
+        "transactions.shipping_country"
+      ],
+      "formula": "customer.country == shipping_country",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "merchant_txn_count_prior": {
+      "name": "merchant_txn_count_prior",
+      "description": "Total transactions processed by this merchant prior to T",
+      "dtype": "int",
+      "family": "merchant_seller",
+      "entity_level": "merchant",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.merchant_id"
+      ],
+      "formula": "count(transactions on merchant where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "merchant_account_count_prior": {
+      "name": "merchant_account_count_prior",
+      "description": "Distinct accounts that have transacted with this merchant prior to T",
+      "dtype": "int",
+      "family": "merchant_seller",
+      "entity_level": "merchant",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.account_id"
+      ],
+      "formula": "count(distinct account_id on merchant where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "seller_txn_count_prior": {
+      "name": "seller_txn_count_prior",
+      "description": "Total transactions fulfilled by this seller prior to T",
+      "dtype": "int",
+      "family": "merchant_seller",
+      "entity_level": "seller",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.seller_id"
+      ],
+      "formula": "count(transactions on seller where timestamp < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_new_merchant_for_account": {
+      "name": "is_new_merchant_for_account",
+      "description": "True if account has NEVER transacted at this merchant prior to T",
+      "dtype": "bool",
+      "family": "merchant_seller",
+      "entity_level": "account_merchant",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.merchant_id"
+      ],
+      "formula": "merchant_id not in account_prior_merchants",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_new_seller_for_account": {
+      "name": "is_new_seller_for_account",
+      "description": "True if account has NEVER transacted with this seller prior to T",
+      "dtype": "bool",
+      "family": "merchant_seller",
+      "entity_level": "account_seller",
+      "window": "lifetime",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.seller_id"
+      ],
+      "formula": "seller_id not in account_prior_sellers",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "account_device_degree_prior": {
+      "name": "account_device_degree_prior",
+      "description": "Cumulative number of distinct devices linked to account prior to T",
+      "dtype": "int",
+      "family": "graph_tabular",
+      "entity_level": "graph_account",
+      "window": "lifetime",
+      "source": "relationships",
+      "source_columns": [
+        "relationships.source_id"
+      ],
+      "formula": "count(distinct device_id linked to account where first_seen < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "account_token_degree_prior": {
+      "name": "account_token_degree_prior",
+      "description": "Cumulative number of distinct payment tokens linked to account prior to T",
+      "dtype": "int",
+      "family": "graph_tabular",
+      "entity_level": "graph_account",
+      "window": "lifetime",
+      "source": "relationships",
+      "source_columns": [
+        "relationships.source_id"
+      ],
+      "formula": "count(distinct token_id linked to account where first_seen < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "account_address_degree_prior": {
+      "name": "account_address_degree_prior",
+      "description": "Cumulative number of distinct addresses linked to account prior to T",
+      "dtype": "int",
+      "family": "graph_tabular",
+      "entity_level": "graph_account",
+      "window": "lifetime",
+      "source": "relationships",
+      "source_columns": [
+        "relationships.source_id"
+      ],
+      "formula": "count(distinct address_id linked to account where first_seen < T)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "shared_device_account_count_prior": {
+      "name": "shared_device_account_count_prior",
+      "description": "Max accounts sharing any device with this account prior to T",
+      "dtype": "int",
+      "family": "graph_tabular",
+      "entity_level": "graph_cluster",
+      "window": "lifetime",
+      "source": "relationships",
+      "source_columns": [
+        "relationships.target_id"
+      ],
+      "formula": "max_over_account_devices(device_account_count_prior)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "shared_address_account_count_prior": {
+      "name": "shared_address_account_count_prior",
+      "description": "Max accounts sharing any address with this account prior to T",
+      "dtype": "int",
+      "family": "graph_tabular",
+      "entity_level": "graph_cluster",
+      "window": "lifetime",
+      "source": "relationships",
+      "source_columns": [
+        "relationships.target_id"
+      ],
+      "formula": "max_over_account_addresses(address_account_count_prior)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_in_shared_device_cluster": {
+      "name": "is_in_shared_device_cluster",
+      "description": "True if originating device has been used by >= 3 distinct accounts prior to T",
+      "dtype": "bool",
+      "family": "graph_tabular",
+      "entity_level": "graph_cluster",
+      "window": "lifetime",
+      "source": "graph",
+      "source_columns": [
+        "device_account_count_prior"
+      ],
+      "formula": "device_account_count_prior >= 3",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_in_shared_address_cluster": {
+      "name": "is_in_shared_address_cluster",
+      "description": "True if destination address has been used by >= 3 distinct accounts prior to T",
+      "dtype": "bool",
+      "family": "graph_tabular",
+      "entity_level": "graph_cluster",
+      "window": "lifetime",
+      "source": "graph",
+      "source_columns": [
+        "address_account_count_prior"
+      ],
+      "formula": "address_account_count_prior >= 3",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "hour_of_day": {
+      "name": "hour_of_day",
+      "description": "Hour of the day in UTC (0-23)",
+      "dtype": "int",
+      "family": "temporal_cyclical",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "timestamp.hour",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "day_of_week": {
+      "name": "day_of_week",
+      "description": "Day of the week (0=Monday, 6=Sunday)",
+      "dtype": "int",
+      "family": "temporal_cyclical",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "timestamp.dayofweek",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "day_of_month": {
+      "name": "day_of_month",
+      "description": "Day of the calendar month (1-31)",
+      "dtype": "int",
+      "family": "temporal_cyclical",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "timestamp.day",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "sin_hour": {
+      "name": "sin_hour",
+      "description": "Sine cyclical encoding of hour of day",
+      "dtype": "float",
+      "family": "temporal_cyclical",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "sin(2 * pi * hour / 24.0)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "cos_hour": {
+      "name": "cos_hour",
+      "description": "Cosine cyclical encoding of hour of day",
+      "dtype": "float",
+      "family": "temporal_cyclical",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "cos(2 * pi * hour / 24.0)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "sin_day_of_week": {
+      "name": "sin_day_of_week",
+      "description": "Sine cyclical encoding of day of week",
+      "dtype": "float",
+      "family": "temporal_cyclical",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "sin(2 * pi * dayofweek / 7.0)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "cos_day_of_week": {
+      "name": "cos_day_of_week",
+      "description": "Cosine cyclical encoding of day of week",
+      "dtype": "float",
+      "family": "temporal_cyclical",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "cos(2 * pi * dayofweek / 7.0)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    },
+    "is_weekend": {
+      "name": "is_weekend",
+      "description": "Whether transaction occurred on a weekend (Saturday or Sunday)",
+      "dtype": "bool",
+      "family": "temporal_cyclical",
+      "entity_level": "transaction",
+      "window": "current",
+      "source": "transactions",
+      "source_columns": [
+        "transactions.timestamp"
+      ],
+      "formula": "dayofweek in (5, 6)",
+      "nullable": false,
+      "imputation_policy": "none",
+      "version": "1.0"
+    }
+  }
+}
